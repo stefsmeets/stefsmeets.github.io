@@ -1,0 +1,451 @@
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "domainColor": "#6f6f6f",
+   "grid": false,
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "tickColor": "transparent",
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "background": "#000000",
+  "legend": {
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "title": {
+   "anchor": "start",
+   "color": "#e6e6e6",
+   "fontSize": 18,
+   "offset": 10
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "color": "#4ade80"
+   },
+   "encoding": {
+    "tooltip": [
+     {
+      "field": "x0",
+      "format": ".0f",
+      "title": "van",
+      "type": "quantitative"
+     },
+     {
+      "field": "x1",
+      "format": ".0f",
+      "title": "tot",
+      "type": "quantitative"
+     },
+     {
+      "field": "count",
+      "title": "monsters",
+      "type": "quantitative"
+     },
+     {
+      "field": "share",
+      "format": ".1%",
+      "title": "deel van alle",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "bin": {
+      "binned": true
+     },
+     "field": "x0",
+     "scale": {
+      "type": "log"
+     },
+     "title": "som van gehalte/MRL in % van de MRL",
+     "type": "quantitative"
+    },
+    "x2": {
+     "field": "x1"
+    },
+    "y": {
+     "axis": null,
+     "field": "count",
+     "scale": {
+      "domainMax": 202.39999999999998
+     },
+     "title": null,
+     "type": "quantitative"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "sqrt(datum.x0 * datum.x1)",
+     "as": "mid"
+    },
+    {
+     "calculate": "datum.count",
+     "as": "label"
+    }
+   ]
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "color": "#e6e6e6",
+    "dy": -8,
+    "fontSize": 15
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "field": "mid",
+     "scale": {
+      "type": "log"
+     },
+     "title": "som van gehalte/MRL in % van de MRL",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": null,
+     "field": "count",
+     "scale": {
+      "domainMax": 202.39999999999998
+     },
+     "title": null,
+     "type": "quantitative"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "sqrt(datum.x0 * datum.x1)",
+     "as": "mid"
+    },
+    {
+     "calculate": "datum.count",
+     "as": "label"
+    },
+    {
+     "filter": "datum.count > 0"
+    }
+   ]
+  },
+  {
+   "data": {
+    "name": "data-7440ba10eb752baca509cfc61ec29f68"
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#e6e6e6",
+    "strokeDash": [
+     5,
+     3
+    ],
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "field": "load",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "data-65877d8194f15ba35f1aaba5277f2dca"
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#ff5757",
+    "strokeDash": [
+     6,
+     4
+    ],
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "field": "load",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "data-1a16f6935b253e99007671da79cdf5a9"
+   },
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "color": "#e6e6e6",
+    "dx": -6,
+    "fontSize": 15
+   },
+   "encoding": {
+    "text": {
+     "field": "text",
+     "type": "nominal"
+    },
+    "x": {
+     "field": "load",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "top",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "data-c43c42d23bcae54234368b645ec94503"
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "color": "#ff5757",
+    "dx": 6,
+    "fontSize": 15
+   },
+   "encoding": {
+    "text": {
+     "field": "text",
+     "type": "nominal"
+    },
+    "x": {
+     "field": "load",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "top",
+     "type": "quantitative"
+    }
+   }
+  }
+ ],
+ "data": {
+  "name": "data-76dc510e884a95d4e9dd2cd41830a661"
+ },
+ "height": 300,
+ "title": "Verdeling van de load over monsters met residu",
+ "width": 620,
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-76dc510e884a95d4e9dd2cd41830a661": [
+   {
+    "x0": 0.1,
+    "x1": 0.15505483554247568,
+    "count": 7,
+    "share": 0.0047814207650273225
+   },
+   {
+    "x0": 0.15505483554247568,
+    "x1": 0.24042002025104175,
+    "count": 9,
+    "share": 0.006147540983606557
+   },
+   {
+    "x0": 0.24042002025104175,
+    "x1": 0.3727828670114394,
+    "count": 10,
+    "share": 0.006830601092896175
+   },
+   {
+    "x0": 0.3727828670114394,
+    "x1": 0.5780178613751131,
+    "count": 9,
+    "share": 0.006147540983606557
+   },
+   {
+    "x0": 0.5780178613751131,
+    "x1": 0.8962446443613167,
+    "count": 23,
+    "share": 0.015710382513661202
+   },
+   {
+    "x0": 0.8962446443613167,
+    "x1": 1.389670659372685,
+    "count": 40,
+    "share": 0.0273224043715847
+   },
+   {
+    "x0": 1.389670659372685,
+    "x1": 2.154751555472354,
+    "count": 61,
+    "share": 0.041666666666666664
+   },
+   {
+    "x0": 2.154751555472354,
+    "x1": 3.341046480686595,
+    "count": 95,
+    "share": 0.06489071038251366
+   },
+   {
+    "x0": 3.341046480686595,
+    "x1": 5.180454126026271,
+    "count": 95,
+    "share": 0.06489071038251366
+   },
+   {
+    "x0": 5.180454126026271,
+    "x1": 8.03254462546343,
+    "count": 86,
+    "share": 0.05874316939890711
+   },
+   {
+    "x0": 8.03254462546343,
+    "x1": 12.454848858888283,
+    "count": 106,
+    "share": 0.07240437158469945
+   },
+   {
+    "x0": 12.454848858888283,
+    "x1": 19.311845415213135,
+    "count": 140,
+    "share": 0.09562841530054644
+   },
+   {
+    "x0": 19.311845415213135,
+    "x1": 29.943950148775855,
+    "count": 148,
+    "share": 0.10109289617486339
+   },
+   {
+    "x0": 29.943950148775855,
+    "x1": 46.4295426581053,
+    "count": 168,
+    "share": 0.11475409836065574
+   },
+   {
+    "x0": 46.4295426581053,
+    "x1": 71.99125101164876,
+    "count": 176,
+    "share": 0.12021857923497267
+   },
+   {
+    "x0": 71.99125101164876,
+    "x1": 111.62591586108283,
+    "count": 122,
+    "share": 0.08333333333333333
+   },
+   {
+    "x0": 111.62591586108283,
+    "x1": 173.08138026118425,
+    "count": 71,
+    "share": 0.04849726775956284
+   },
+   {
+    "x0": 173.08138026118425,
+    "x1": 268.3710495186262,
+    "count": 27,
+    "share": 0.018442622950819672
+   },
+   {
+    "x0": 268.3710495186262,
+    "x1": 416.12228947472175,
+    "count": 24,
+    "share": 0.01639344262295082
+   },
+   {
+    "x0": 416.12228947472175,
+    "x1": 645.2177316006143,
+    "count": 12,
+    "share": 0.00819672131147541
+   },
+   {
+    "x0": 645.2177316006143,
+    "x1": 1000.4412926242236,
+    "count": 8,
+    "share": 0.00546448087431694
+   },
+   {
+    "x0": 1000.4412926242236,
+    "x1": 1551.2326009775077,
+    "count": 4,
+    "share": 0.00273224043715847
+   },
+   {
+    "x0": 1551.2326009775077,
+    "x1": 2405.261158326942,
+    "count": 3,
+    "share": 0.0020491803278688526
+   },
+   {
+    "x0": 2405.261158326942,
+    "x1": 3729.473733410886,
+    "count": 3,
+    "share": 0.0020491803278688526
+   },
+   {
+    "x0": 3729.473733410886,
+    "x1": 5782.729363940076,
+    "count": 2,
+    "share": 0.001366120218579235
+   },
+   {
+    "x0": 5782.729363940076,
+    "x1": 8966.401505123735,
+    "count": 6,
+    "share": 0.004098360655737705
+   },
+   {
+    "x0": 8966.401505123735,
+    "x1": 13902.83910784767,
+    "count": 0,
+    "share": 0.0
+   },
+   {
+    "x0": 13902.83910784767,
+    "x1": 21557.024314408194,
+    "count": 0,
+    "share": 0.0
+   },
+   {
+    "x0": 21557.024314408194,
+    "x1": 33425.20859855712,
+    "count": 1,
+    "share": 0.0006830601092896175
+   },
+   {
+    "x0": 33425.20859855712,
+    "x1": 51827.40222222218,
+    "count": 0,
+    "share": 0.0
+   }
+  ],
+  "data-7440ba10eb752baca509cfc61ec29f68": [
+   {
+    "load": 21.93095238095238
+   }
+  ],
+  "data-65877d8194f15ba35f1aaba5277f2dca": [
+   {
+    "load": 100.0
+   }
+  ],
+  "data-1a16f6935b253e99007671da79cdf5a9": [
+   {
+    "load": 21.93095238095238,
+    "text": "mediaan 22%",
+    "top": 202.39999999999998
+   }
+  ],
+  "data-c43c42d23bcae54234368b645ec94503": [
+   {
+    "load": 100.0,
+    "text": "100% = de MRL",
+    "top": 202.39999999999998
+   }
+  ]
+ }
+}

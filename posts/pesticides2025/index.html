@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" type="text/css" href="https://stefsmeets.nl/style.css">
+  <link rel="stylesheet" type="text/css" href="https://stefsmeets.nl/custom.css">
+
+  <link rel="icon" href="https://stefsmeets.nl/favicon.ico">
+  <link rel="apple-touch-icon" href="https://stefsmeets.nl/apple-touch-icon.png">
+
+  
+
+    <script defer src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+
+
+  
+  
+  
+    
+  
+  
+
+  <title>Bestrijdingsmiddelen in ons eten: de data van 2025 | Stef Smeets</title>
+  <meta name="description" content="Research Software Engineer writing open-source scientific software, mostly Python.">
+  <meta name="author" content="Stef Smeets">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bestrijdingsmiddelen in ons eten: de data van 2025 | Stef Smeets">
+  <meta property="og:description" content="Research Software Engineer writing open-source scientific software, mostly Python.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="alternate" type="application/atom+xml" title="Stef Smeets" href="https://stefsmeets.nl/atom.xml">
+</head>
+
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  
+  
+  <header class="topbar">
+    <nav class="topbar__inner" aria-label="Main">
+      <a href="https://stefsmeets.nl">~</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/posts/" aria-current="page">posts</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/articles/">articles</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/presentations/">presentations</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/code/">code</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/about/">about</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    
+<h1 class="title">
+  Bestrijdingsmiddelen in ons eten: de data van 2025
+</h1>
+<p class="subtitle"><strong>2026-12-13</strong></p>
+<div class="prose">
+  <style>
+table {
+    width: 100%;
+}
+</style>
+<p>Het gebruik van bestrijdingsmiddelen in levensmiddelen blijft me fascineren. <a href="../pesticides2024/">Vorig jaar</a> keek ik naar de NWVA data van 2024 over pesticidegebruik in de producten die wij gebruiken. In deze post ga ik in op de data van 2025. Ik heb me dit jaar meer gefocust op grafieken en minder op individuele monsters</p>
+<p>Twee dingen om te weten voordat je de cijfers leest:</p>
+<ol>
+<li>Een <strong>MRL</strong> (maximale residulimiet) is een wettelijke handelslimiet die niks zegt over de veiligheid van een middel. De load hieronder is de som van <code>gehalte / MRL</code>. Die som zegt iets over hoe dicht een monster bij het wettelijke plafond zit: bij een load van 100% zit een monster gemiddeld precies op de limiet.</li>
+<li>Aangetroffen ≠ gebruikt. Stoffen die wel zijn getest maar niet zijn aangetroffen, staan onder "Overige bestrijdingsmiddelen". De load is dus een ondergrens. Er kunnen andere bestrijdingsmiddelen in zitten die niet door de NVWA benoemd worden.</li>
+</ol>
+<p>De brondata is hier te vinden: <a rel="external" href="https://www.nvwa.nl/documenten/eten-drinken-roken/bestrijdingsmiddelen/publicaties/individuele-analyseresultaten-van-monsters-van-levensmiddelen-2025">NVWA: Individuele analyseresultaten van monsters van levensmiddelen 2025</a></p>
+<p>En de opgeschoonde data: <a href="https://stefsmeets.nl/posts/pesticides2025/./data2025.csv">data2025.csv</a></p>
+<h2 id="gemiddeld-aantal-residuen">Gemiddeld aantal residuen</h2>
+<p>Voor de leesbaarheid heb ik de monsters opgedeeld in Fruit, Groente en Overig. Vergelijkbare producten zijn samengevoegd om het overzichtelijk te houden, bv. kruiden, noten, dranken en zuivel.</p>
+<p>In totaal waren er 2216 monsters, waarvan 1464 (66%) met minstens één benoemd residu. De overige monsters hadden enkel "Overige bestrijdingsmiddelen". Deze zijn niet meegenomen.</p>
+<h3 id="fruit">Fruit</h3>
+<p>Gemiddeld aantal aangetroffen residuen per fruitgroep met minstens 10 monsters (21 in totaal).</p>
+<div id="residuen-per-product-fruit-2025"></div>
+<script type="text/javascript">
+  window.addEventListener("DOMContentLoaded", function () {
+    vegaEmbed(document.getElementById("residuen-per-product-fruit-2025"), "residuen-per-product-fruit-2025.json").then(function(result) {
+    }).catch(console.error);
+  });
+</script>
+<details>
+<summary>Klik voor data</summary>
+<table><thead><tr><th style="text-align: left">product</th><th style="text-align: right">monsters</th><th style="text-align: right">% zonder residu</th><th style="text-align: right">gem. alle monsters</th><th style="text-align: right">gem. positieve monsters</th><th style="text-align: right">max</th></tr></thead><tbody>
+<tr><td style="text-align: left">rozijnen</td><td style="text-align: right">47</td><td style="text-align: right">11%</td><td style="text-align: right">11.1</td><td style="text-align: right">12.5</td><td style="text-align: right">31</td></tr>
+<tr><td style="text-align: left">aalbessen</td><td style="text-align: right">6</td><td style="text-align: right">0%</td><td style="text-align: right">6.5</td><td style="text-align: right">6.5</td><td style="text-align: right">13</td></tr>
+<tr><td style="text-align: left">kersen</td><td style="text-align: right">21</td><td style="text-align: right">0%</td><td style="text-align: right">5.7</td><td style="text-align: right">5.7</td><td style="text-align: right">10</td></tr>
+<tr><td style="text-align: left">druiven</td><td style="text-align: right">61</td><td style="text-align: right">7%</td><td style="text-align: right">5.2</td><td style="text-align: right">5.5</td><td style="text-align: right">22</td></tr>
+<tr><td style="text-align: left">aardbeien</td><td style="text-align: right">73</td><td style="text-align: right">7%</td><td style="text-align: right">5.1</td><td style="text-align: right">5.5</td><td style="text-align: right">14</td></tr>
+<tr><td style="text-align: left">citrusfruiten</td><td style="text-align: right">176</td><td style="text-align: right">11%</td><td style="text-align: right">4.7</td><td style="text-align: right">5.2</td><td style="text-align: right">13</td></tr>
+<tr><td style="text-align: left">steenvruchten</td><td style="text-align: right">68</td><td style="text-align: right">0%</td><td style="text-align: right">4.5</td><td style="text-align: right">4.5</td><td style="text-align: right">10</td></tr>
+<tr><td style="text-align: left">peren</td><td style="text-align: right">37</td><td style="text-align: right">11%</td><td style="text-align: right">4.5</td><td style="text-align: right">5.0</td><td style="text-align: right">9</td></tr>
+<tr><td style="text-align: left">appelen</td><td style="text-align: right">78</td><td style="text-align: right">6%</td><td style="text-align: right">4.1</td><td style="text-align: right">4.4</td><td style="text-align: right">9</td></tr>
+<tr><td style="text-align: left">pitaya's</td><td style="text-align: right">11</td><td style="text-align: right">18%</td><td style="text-align: right">3.2</td><td style="text-align: right">3.9</td><td style="text-align: right">12</td></tr>
+<tr><td style="text-align: left">frambozen</td><td style="text-align: right">11</td><td style="text-align: right">36%</td><td style="text-align: right">3.1</td><td style="text-align: right">4.9</td><td style="text-align: right">14</td></tr>
+<tr><td style="text-align: left">bessen</td><td style="text-align: right">50</td><td style="text-align: right">20%</td><td style="text-align: right">2.9</td><td style="text-align: right">3.7</td><td style="text-align: right">9</td></tr>
+<tr><td style="text-align: left">meloenen</td><td style="text-align: right">32</td><td style="text-align: right">9%</td><td style="text-align: right">2.4</td><td style="text-align: right">2.7</td><td style="text-align: right">5</td></tr>
+<tr><td style="text-align: left">bananen</td><td style="text-align: right">37</td><td style="text-align: right">22%</td><td style="text-align: right">2.4</td><td style="text-align: right">3.1</td><td style="text-align: right">6</td></tr>
+<tr><td style="text-align: left">granaatappels</td><td style="text-align: right">19</td><td style="text-align: right">26%</td><td style="text-align: right">2.1</td><td style="text-align: right">2.9</td><td style="text-align: right">9</td></tr>
+<tr><td style="text-align: left">papaja's</td><td style="text-align: right">11</td><td style="text-align: right">36%</td><td style="text-align: right">2.1</td><td style="text-align: right">3.3</td><td style="text-align: right">6</td></tr>
+<tr><td style="text-align: left">passievruchten</td><td style="text-align: right">21</td><td style="text-align: right">24%</td><td style="text-align: right">2.0</td><td style="text-align: right">2.6</td><td style="text-align: right">11</td></tr>
+<tr><td style="text-align: left">physalis</td><td style="text-align: right">6</td><td style="text-align: right">50%</td><td style="text-align: right">1.3</td><td style="text-align: right">2.7</td><td style="text-align: right">4</td></tr>
+<tr><td style="text-align: left">mango's</td><td style="text-align: right">57</td><td style="text-align: right">32%</td><td style="text-align: right">1.2</td><td style="text-align: right">1.7</td><td style="text-align: right">5</td></tr>
+<tr><td style="text-align: left">carambola's</td><td style="text-align: right">7</td><td style="text-align: right">29%</td><td style="text-align: right">1.1</td><td style="text-align: right">1.6</td><td style="text-align: right">2</td></tr>
+<tr><td style="text-align: left">ananas</td><td style="text-align: right">13</td><td style="text-align: right">23%</td><td style="text-align: right">1.0</td><td style="text-align: right">1.3</td><td style="text-align: right">2</td></tr>
+<tr><td style="text-align: left">avocado's</td><td style="text-align: right">37</td><td style="text-align: right">32%</td><td style="text-align: right">0.9</td><td style="text-align: right">1.4</td><td style="text-align: right">3</td></tr>
+<tr><td style="text-align: left">kaki's</td><td style="text-align: right">9</td><td style="text-align: right">44%</td><td style="text-align: right">0.9</td><td style="text-align: right">1.6</td><td style="text-align: right">2</td></tr>
+<tr><td style="text-align: left">dadels</td><td style="text-align: right">8</td><td style="text-align: right">62%</td><td style="text-align: right">0.6</td><td style="text-align: right">1.7</td><td style="text-align: right">2</td></tr>
+<tr><td style="text-align: left">kiwi's</td><td style="text-align: right">32</td><td style="text-align: right">66%</td><td style="text-align: right">0.5</td><td style="text-align: right">1.5</td><td style="text-align: right">4</td></tr>
+<tr><td style="text-align: left">vijgen</td><td style="text-align: right">17</td><td style="text-align: right">94%</td><td style="text-align: right">0.5</td><td style="text-align: right">8.0</td><td style="text-align: right">8</td></tr>
+</tbody></table>
+</details>
+<h3 id="groente">Groente</h3>
+<p>Gemiddeld aantal aangetroffen residuen per groentegroep met minstens 10 monsters (18 in totaal).</p>
+<div id="residuen-per-product-groente-2025"></div>
+<script type="text/javascript">
+  window.addEventListener("DOMContentLoaded", function () {
+    vegaEmbed(document.getElementById("residuen-per-product-groente-2025"), "residuen-per-product-groente-2025.json").then(function(result) {
+    }).catch(console.error);
+  });
+</script>
+<details>
+<summary>Klik voor data</summary>
+<table><thead><tr><th style="text-align: left">product</th><th style="text-align: right">monsters</th><th style="text-align: right">% zonder residu</th><th style="text-align: right">gem. alle monsters</th><th style="text-align: right">gem. positieve monsters</th><th style="text-align: right">max</th></tr></thead><tbody>
+<tr><td style="text-align: left">spinazie</td><td style="text-align: right">31</td><td style="text-align: right">0%</td><td style="text-align: right">4.4</td><td style="text-align: right">4.4</td><td style="text-align: right">10</td></tr>
+<tr><td style="text-align: left">sla</td><td style="text-align: right">39</td><td style="text-align: right">3%</td><td style="text-align: right">3.8</td><td style="text-align: right">3.9</td><td style="text-align: right">10</td></tr>
+<tr><td style="text-align: left">tomaten</td><td style="text-align: right">65</td><td style="text-align: right">20%</td><td style="text-align: right">3.2</td><td style="text-align: right">4.0</td><td style="text-align: right">12</td></tr>
+<tr><td style="text-align: left">paprika's</td><td style="text-align: right">57</td><td style="text-align: right">23%</td><td style="text-align: right">2.9</td><td style="text-align: right">3.7</td><td style="text-align: right">10</td></tr>
+<tr><td style="text-align: left">erwten</td><td style="text-align: right">27</td><td style="text-align: right">15%</td><td style="text-align: right">2.6</td><td style="text-align: right">3.0</td><td style="text-align: right">7</td></tr>
+<tr><td style="text-align: left">okra's</td><td style="text-align: right">7</td><td style="text-align: right">14%</td><td style="text-align: right">2.3</td><td style="text-align: right">2.7</td><td style="text-align: right">8</td></tr>
+<tr><td style="text-align: left">chilipepers</td><td style="text-align: right">21</td><td style="text-align: right">10%</td><td style="text-align: right">2.2</td><td style="text-align: right">2.5</td><td style="text-align: right">6</td></tr>
+<tr><td style="text-align: left">koolsoorten</td><td style="text-align: right">116</td><td style="text-align: right">36%</td><td style="text-align: right">1.9</td><td style="text-align: right">2.9</td><td style="text-align: right">8</td></tr>
+<tr><td style="text-align: left">sperziebonen</td><td style="text-align: right">52</td><td style="text-align: right">29%</td><td style="text-align: right">1.8</td><td style="text-align: right">2.6</td><td style="text-align: right">7</td></tr>
+<tr><td style="text-align: left">uien</td><td style="text-align: right">17</td><td style="text-align: right">47%</td><td style="text-align: right">1.6</td><td style="text-align: right">3.1</td><td style="text-align: right">7</td></tr>
+<tr><td style="text-align: left">worstelgewassen</td><td style="text-align: right">51</td><td style="text-align: right">41%</td><td style="text-align: right">1.6</td><td style="text-align: right">2.7</td><td style="text-align: right">7</td></tr>
+<tr><td style="text-align: left">courgettes</td><td style="text-align: right">28</td><td style="text-align: right">43%</td><td style="text-align: right">1.2</td><td style="text-align: right">2.1</td><td style="text-align: right">5</td></tr>
+<tr><td style="text-align: left">aardappelen</td><td style="text-align: right">42</td><td style="text-align: right">33%</td><td style="text-align: right">1.2</td><td style="text-align: right">1.8</td><td style="text-align: right">4</td></tr>
+<tr><td style="text-align: left">aubergines</td><td style="text-align: right">11</td><td style="text-align: right">36%</td><td style="text-align: right">1.2</td><td style="text-align: right">1.9</td><td style="text-align: right">4</td></tr>
+<tr><td style="text-align: left">witlof</td><td style="text-align: right">41</td><td style="text-align: right">17%</td><td style="text-align: right">1.1</td><td style="text-align: right">1.3</td><td style="text-align: right">4</td></tr>
+<tr><td style="text-align: left">komkommers</td><td style="text-align: right">28</td><td style="text-align: right">43%</td><td style="text-align: right">1.0</td><td style="text-align: right">1.8</td><td style="text-align: right">5</td></tr>
+<tr><td style="text-align: left">zoete aardappel</td><td style="text-align: right">21</td><td style="text-align: right">67%</td><td style="text-align: right">0.3</td><td style="text-align: right">1.0</td><td style="text-align: right">1</td></tr>
+<tr><td style="text-align: left">paddenstoelen</td><td style="text-align: right">15</td><td style="text-align: right">87%</td><td style="text-align: right">0.1</td><td style="text-align: right">1.0</td><td style="text-align: right">1</td></tr>
+<tr><td style="text-align: left">asperges</td><td style="text-align: right">11</td><td style="text-align: right">100%</td><td style="text-align: right">0.0</td><td style="text-align: right">-</td><td style="text-align: right">0</td></tr>
+<tr><td style="text-align: left">pompoenen</td><td style="text-align: right">6</td><td style="text-align: right">100%</td><td style="text-align: right">0.0</td><td style="text-align: right">-</td><td style="text-align: right">0</td></tr>
+</tbody></table>
+</details>
+<h3 id="overig">Overig</h3>
+<p>Gemiddeld aantal aangetroffen residuen in de overige groep met minstens 10 monsters (10 in totaal).</p>
+<div id="residuen-per-product-overig-2025"></div>
+<script type="text/javascript">
+  window.addEventListener("DOMContentLoaded", function () {
+    vegaEmbed(document.getElementById("residuen-per-product-overig-2025"), "residuen-per-product-overig-2025.json").then(function(result) {
+    }).catch(console.error);
+  });
+</script>
+<details>
+<summary>Klik voor data</summary>
+<table><thead><tr><th style="text-align: left">product</th><th style="text-align: right">monsters</th><th style="text-align: right">% zonder residu</th><th style="text-align: right">gem. alle monsters</th><th style="text-align: right">gem. positieve monsters</th><th style="text-align: right">max</th></tr></thead><tbody>
+<tr><td style="text-align: left">zuivel</td><td style="text-align: right">22</td><td style="text-align: right">0%</td><td style="text-align: right">2.0</td><td style="text-align: right">2.0</td><td style="text-align: right">3</td></tr>
+<tr><td style="text-align: left">dranken</td><td style="text-align: right">44</td><td style="text-align: right">39%</td><td style="text-align: right">2.0</td><td style="text-align: right">3.2</td><td style="text-align: right">12</td></tr>
+<tr><td style="text-align: left">granen</td><td style="text-align: right">82</td><td style="text-align: right">32%</td><td style="text-align: right">1.9</td><td style="text-align: right">2.7</td><td style="text-align: right">8</td></tr>
+<tr><td style="text-align: left">specerijen en kruiden</td><td style="text-align: right">43</td><td style="text-align: right">65%</td><td style="text-align: right">1.8</td><td style="text-align: right">5.1</td><td style="text-align: right">39</td></tr>
+<tr><td style="text-align: left">cacao</td><td style="text-align: right">40</td><td style="text-align: right">48%</td><td style="text-align: right">0.9</td><td style="text-align: right">1.8</td><td style="text-align: right">5</td></tr>
+<tr><td style="text-align: left">peulvruchten</td><td style="text-align: right">31</td><td style="text-align: right">65%</td><td style="text-align: right">0.7</td><td style="text-align: right">2.1</td><td style="text-align: right">4</td></tr>
+<tr><td style="text-align: left">olien</td><td style="text-align: right">20</td><td style="text-align: right">80%</td><td style="text-align: right">0.5</td><td style="text-align: right">2.2</td><td style="text-align: right">3</td></tr>
+<tr><td style="text-align: left">vlees, vis en vet</td><td style="text-align: right">36</td><td style="text-align: right">58%</td><td style="text-align: right">0.4</td><td style="text-align: right">1.0</td><td style="text-align: right">1</td></tr>
+<tr><td style="text-align: left">noten en zaden</td><td style="text-align: right">92</td><td style="text-align: right">87%</td><td style="text-align: right">0.2</td><td style="text-align: right">1.7</td><td style="text-align: right">5</td></tr>
+<tr><td style="text-align: left">babyvoeding</td><td style="text-align: right">115</td><td style="text-align: right">99%</td><td style="text-align: right">0.0</td><td style="text-align: right">1.0</td><td style="text-align: right">1</td></tr>
+</tbody></table>
+</details>
+<h2 id="pesticide-load">Pesticide-load</h2>
+<p>De verdeling van de opgetelde load over de 1464 monsters met minstens één residu.</p>
+<p>Pesticide-load gaat over de hoeveelheid bestrijdingsmiddel (%) die is aangetroffen, als percentage van de MRL. Dit zegt niks over de veiligheid van dit product, maar het geeft wel een beeld van hoeveel er gespoten wordt. Boven 100% is het niet conform.</p>
+<p>Mediaan over monsters met residu: 22% van de MRL. 90% heeft een load van 120% of minder. De meeste uitschieters zitten in de categorie gedroogde producten zoals kruiden. Omdat deze gedroogd worden, concentreren de bestrijdingsmiddelen zich ook. 7.2% van de monsters met residu zit boven de MRL van minstens één middel.</p>
+<div id="load-verdeling-2025"></div>
+<script type="text/javascript">
+  window.addEventListener("DOMContentLoaded", function () {
+    vegaEmbed(document.getElementById("load-verdeling-2025"), "load-verdeling-2025.json").then(function(result) {
+    }).catch(console.error);
+  });
+</script>
+<h2 id="verboden-middelen">Verboden middelen</h2>
+<p>Interessant is dat er 345 monsters in de NVWA lijst staan waarin in de EU of NL verboden middelen zijn aangetroffen.</p>
+<p>Deze zijn opgezocht in de <a rel="external" href="https://toelatingen.ctgb.nl/nl/authorisations">Ctgb-lijst</a> van ingetrokken bestrijdingsmiddelen (bijgewerkt tot 13-12-2026). Geen van deze stoffen heeft nog een geldige Nederlandse toelating. Residuen van niet-toegelaten middelen in geïmporteerd voedsel zijn toegestaan zolang ze onder de MRL blijven. Het verbod geldt namelijk het gebruik.</p>
+<div id="verboden-middelen-2025"></div>
+<script type="text/javascript">
+  window.addEventListener("DOMContentLoaded", function () {
+    vegaEmbed(document.getElementById("verboden-middelen-2025"), "verboden-middelen-2025.json").then(function(result) {
+    }).catch(console.error);
+  });
+</script>
+<details>
+<summary>Klik voor data</summary>
+<p>De EU-datum is wanneer de goedkeuring verviel of de niet-goedkeuring inging, de Ctgb-datum is de meest recent verlopen Nederlandse toelating (<code>-</code> = nooit goedgekeurd of toegelaten).</p>
+<table><thead><tr><th style="text-align: left">middel</th><th style="text-align: right">monsters</th><th style="text-align: right">Nederland</th><th style="text-align: right">import</th><th style="text-align: right">EU-datum</th><th style="text-align: right">Ctgb-datum</th></tr></thead><tbody>
+<tr><td style="text-align: left">bromide</td><td style="text-align: right">163</td><td style="text-align: right">68</td><td style="text-align: right">95</td><td style="text-align: right">18-03-2011</td><td style="text-align: right">18-03-2009</td></tr>
+<tr><td style="text-align: left">imidacloprid</td><td style="text-align: right">43</td><td style="text-align: right">0</td><td style="text-align: right">43</td><td style="text-align: right">01-12-2020</td><td style="text-align: right">07-04-2025</td></tr>
+<tr><td style="text-align: left">carbendazim</td><td style="text-align: right">31</td><td style="text-align: right">0</td><td style="text-align: right">31</td><td style="text-align: right">30-11-2014</td><td style="text-align: right">30-09-2016</td></tr>
+<tr><td style="text-align: left">chloraat</td><td style="text-align: right">25</td><td style="text-align: right">9</td><td style="text-align: right">16</td><td style="text-align: right">2008</td><td style="text-align: right">-</td></tr>
+<tr><td style="text-align: left">thiamethoxam</td><td style="text-align: right">24</td><td style="text-align: right">0</td><td style="text-align: right">24</td><td style="text-align: right">30-04-2019</td><td style="text-align: right">31-01-2025</td></tr>
+<tr><td style="text-align: left">clothianidin</td><td style="text-align: right">24</td><td style="text-align: right">0</td><td style="text-align: right">24</td><td style="text-align: right">31-01-2019</td><td style="text-align: right">30-09-2026</td></tr>
+<tr><td style="text-align: left">chloorpyrifos-ethyl</td><td style="text-align: right">18</td><td style="text-align: right">0</td><td style="text-align: right">18</td><td style="text-align: right">31-01-2020</td><td style="text-align: right">31-12-2019</td></tr>
+<tr><td style="text-align: left">prochloraz (som)</td><td style="text-align: right">7</td><td style="text-align: right">0</td><td style="text-align: right">7</td><td style="text-align: right">31-12-2021</td><td style="text-align: right">31-12-2021</td></tr>
+<tr><td style="text-align: left">thiacloprid</td><td style="text-align: right">6</td><td style="text-align: right">0</td><td style="text-align: right">6</td><td style="text-align: right">03-08-2020</td><td style="text-align: right">03-08-2020</td></tr>
+<tr><td style="text-align: left">dimethoaat</td><td style="text-align: right">3</td><td style="text-align: right">0</td><td style="text-align: right">3</td><td style="text-align: right">31-07-2020</td><td style="text-align: right">31-12-2019</td></tr>
+<tr><td style="text-align: left">omethoaat</td><td style="text-align: right">1</td><td style="text-align: right">0</td><td style="text-align: right">1</td><td style="text-align: right">-</td><td style="text-align: right">01-06-2000</td></tr>
+</tbody></table>
+</details>
+<h2 id="biologisch">Biologisch?</h2>
+<p>Heeft het zin om biologisch te eten? Ja, de data zegt dat je pesticide-inname sterk kan verminderen door biologisch te eten. Van de 154 monsters zijn er 82% zonder aangetroffen bestrijdingsmiddelen, ten opzichte van 30% van de niet-biologische monsters. Daarnaast is de pesticide-load lager (13% vs 22%).</p>
+<p>Een deel hiervan is te verklaren door de productmix. De set van geteste biologische producten is klein en komt niet overeen met de niet-biologische producten. Toch is biologisch binnen dezelfde productgroepen in vrijwel alle gevallen schoner, maar dit is door de kleine aantallen moeilijk hard te maken.</p>
+<p>Daarnaast is biologisch met een zoekwoord op <code>aanduiding</code> opgezocht (bio / biologisch / organic) in de NVWA lijst, dus de set van 154 monsters is waarschijnlijk onvolledig.</p>
+<table><thead><tr><th style="text-align: left">teeltwijze</th><th style="text-align: right">monsters</th><th style="text-align: right">% zonder aangetroffen residu</th><th style="text-align: right">mediaan % MRL (positief)</th></tr></thead><tbody>
+<tr><td style="text-align: left">niet-biologisch</td><td style="text-align: right">2062</td><td style="text-align: right">30%</td><td style="text-align: right">22%</td></tr>
+<tr><td style="text-align: left">biologisch</td><td style="text-align: right">154</td><td style="text-align: right">82%</td><td style="text-align: right">13%</td></tr>
+</tbody></table>
+<details>
+<summary>Klik voor data</summary>
+<p>Binnen producten met minstens 3 biologische monsters:</p>
+<table><thead><tr><th style="text-align: left">product</th><th style="text-align: right">niet-bio monsters</th><th style="text-align: right">niet-bio % schoon</th><th style="text-align: right">bio monsters</th><th style="text-align: right">bio % schoon</th></tr></thead><tbody>
+<tr><td style="text-align: left">zuivel</td><td style="text-align: right">19</td><td style="text-align: right">0%</td><td style="text-align: right">3</td><td style="text-align: right">0%</td></tr>
+<tr><td style="text-align: left">druiven</td><td style="text-align: right">58</td><td style="text-align: right">3%</td><td style="text-align: right">3</td><td style="text-align: right">67%</td></tr>
+<tr><td style="text-align: left">appelen</td><td style="text-align: right">74</td><td style="text-align: right">4%</td><td style="text-align: right">4</td><td style="text-align: right">50%</td></tr>
+<tr><td style="text-align: left">citrusfruiten</td><td style="text-align: right">163</td><td style="text-align: right">4%</td><td style="text-align: right">13</td><td style="text-align: right">92%</td></tr>
+<tr><td style="text-align: left">rozijnen</td><td style="text-align: right">44</td><td style="text-align: right">5%</td><td style="text-align: right">3</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">bananen</td><td style="text-align: right">30</td><td style="text-align: right">10%</td><td style="text-align: right">7</td><td style="text-align: right">71%</td></tr>
+<tr><td style="text-align: left">witlof</td><td style="text-align: right">38</td><td style="text-align: right">11%</td><td style="text-align: right">3</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">paprika's</td><td style="text-align: right">49</td><td style="text-align: right">12%</td><td style="text-align: right">8</td><td style="text-align: right">88%</td></tr>
+<tr><td style="text-align: left">bessen</td><td style="text-align: right">46</td><td style="text-align: right">15%</td><td style="text-align: right">4</td><td style="text-align: right">75%</td></tr>
+<tr><td style="text-align: left">tomaten</td><td style="text-align: right">60</td><td style="text-align: right">18%</td><td style="text-align: right">5</td><td style="text-align: right">40%</td></tr>
+<tr><td style="text-align: left">sperziebonen</td><td style="text-align: right">48</td><td style="text-align: right">23%</td><td style="text-align: right">4</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">aardappelen</td><td style="text-align: right">38</td><td style="text-align: right">26%</td><td style="text-align: right">4</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">komkommers</td><td style="text-align: right">22</td><td style="text-align: right">27%</td><td style="text-align: right">6</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">granen</td><td style="text-align: right">75</td><td style="text-align: right">32%</td><td style="text-align: right">7</td><td style="text-align: right">29%</td></tr>
+<tr><td style="text-align: left">koolsoorten</td><td style="text-align: right">106</td><td style="text-align: right">32%</td><td style="text-align: right">10</td><td style="text-align: right">80%</td></tr>
+<tr><td style="text-align: left">uien</td><td style="text-align: right">14</td><td style="text-align: right">36%</td><td style="text-align: right">3</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">worstelgewassen</td><td style="text-align: right">48</td><td style="text-align: right">38%</td><td style="text-align: right">3</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">courgettes</td><td style="text-align: right">25</td><td style="text-align: right">40%</td><td style="text-align: right">3</td><td style="text-align: right">67%</td></tr>
+<tr><td style="text-align: left">peulvruchten</td><td style="text-align: right">25</td><td style="text-align: right">56%</td><td style="text-align: right">6</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">noten en zaden</td><td style="text-align: right">88</td><td style="text-align: right">86%</td><td style="text-align: right">4</td><td style="text-align: right">100%</td></tr>
+<tr><td style="text-align: left">babyvoeding</td><td style="text-align: right">86</td><td style="text-align: right">99%</td><td style="text-align: right">29</td><td style="text-align: right">100%</td></tr>
+</tbody></table>
+</details>
+
+</div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© 2026 Stef Smeets</span>
+      <span class="dot" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/atom.xml">atom</a>
+      <span class="dot" aria-hidden="true">/</span>
+      <span>powered by <a href="https://getzola.org" rel="noopener">Zola</a></span>
+    </div>
+  </footer>
+
+</body>
+
+</html>

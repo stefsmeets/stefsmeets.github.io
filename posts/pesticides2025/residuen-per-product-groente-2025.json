@@ -1,0 +1,286 @@
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "domainColor": "#6f6f6f",
+   "grid": false,
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "tickColor": "transparent",
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "background": "#000000",
+  "legend": {
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "title": {
+   "anchor": "start",
+   "color": "#e6e6e6",
+   "fontSize": 18,
+   "offset": 10
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "color": "#4ade80",
+    "cornerRadiusEnd": 4
+   },
+   "encoding": {
+    "tooltip": [
+     {
+      "field": "product",
+      "title": "product",
+      "type": "nominal"
+     },
+     {
+      "field": "monsters",
+      "title": "monsters",
+      "type": "quantitative"
+     },
+     {
+      "field": "zonder_residu",
+      "format": ".0%",
+      "title": "% zonder residu",
+      "type": "quantitative"
+     },
+     {
+      "field": "gem_alle",
+      "format": ".1f",
+      "title": "gem. alle monsters",
+      "type": "quantitative"
+     },
+     {
+      "field": "gem_positief",
+      "format": ".1f",
+      "title": "gem. positieve monsters",
+      "type": "quantitative"
+     },
+     {
+      "field": "max_residuen",
+      "title": "max residuen",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": null,
+     "field": "gem_alle",
+     "scale": {
+      "domainMax": 5.2148387096774185
+     },
+     "title": null,
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "product",
+     "sort": "-x",
+     "title": null,
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "format(datum.gem_alle, '.1f')",
+     "as": "label"
+    }
+   ]
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "color": "#e6e6e6",
+    "dx": 5,
+    "fontSize": 15
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "axis": null,
+     "field": "gem_alle",
+     "title": null,
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "product",
+     "sort": "-x",
+     "title": null,
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "format(datum.gem_alle, '.1f')",
+     "as": "label"
+    }
+   ]
+  }
+ ],
+ "data": {
+  "name": "data-3b1db16877d44a65edb930058fe59082"
+ },
+ "height": 400,
+ "title": "Gemiddeld aantal aangetoonde residuen per monster (groente)",
+ "width": 620,
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-3b1db16877d44a65edb930058fe59082": [
+   {
+    "product": "spinazie",
+    "monsters": 31,
+    "zonder_residu": 0.0,
+    "gem_alle": 4.419354838709677,
+    "gem_positief": 4.419354838709677,
+    "max_residuen": 10
+   },
+   {
+    "product": "sla",
+    "monsters": 39,
+    "zonder_residu": 0.02564102564102564,
+    "gem_alle": 3.7948717948717947,
+    "gem_positief": 3.8947368421052633,
+    "max_residuen": 10
+   },
+   {
+    "product": "tomaten",
+    "monsters": 65,
+    "zonder_residu": 0.2,
+    "gem_alle": 3.169230769230769,
+    "gem_positief": 3.9615384615384617,
+    "max_residuen": 12
+   },
+   {
+    "product": "paprika's",
+    "monsters": 57,
+    "zonder_residu": 0.22807017543859648,
+    "gem_alle": 2.8771929824561404,
+    "gem_positief": 3.727272727272727,
+    "max_residuen": 10
+   },
+   {
+    "product": "erwten",
+    "monsters": 27,
+    "zonder_residu": 0.14814814814814814,
+    "gem_alle": 2.5555555555555554,
+    "gem_positief": 3.0,
+    "max_residuen": 7
+   },
+   {
+    "product": "chilipepers",
+    "monsters": 21,
+    "zonder_residu": 0.09523809523809523,
+    "gem_alle": 2.238095238095238,
+    "gem_positief": 2.473684210526316,
+    "max_residuen": 6
+   },
+   {
+    "product": "koolsoorten",
+    "monsters": 116,
+    "zonder_residu": 0.3620689655172414,
+    "gem_alle": 1.8706896551724137,
+    "gem_positief": 2.9324324324324325,
+    "max_residuen": 8
+   },
+   {
+    "product": "sperziebonen",
+    "monsters": 52,
+    "zonder_residu": 0.28846153846153844,
+    "gem_alle": 1.8461538461538463,
+    "gem_positief": 2.5945945945945947,
+    "max_residuen": 7
+   },
+   {
+    "product": "uien",
+    "monsters": 17,
+    "zonder_residu": 0.47058823529411764,
+    "gem_alle": 1.6470588235294117,
+    "gem_positief": 3.111111111111111,
+    "max_residuen": 7
+   },
+   {
+    "product": "worstelgewassen",
+    "monsters": 51,
+    "zonder_residu": 0.4117647058823529,
+    "gem_alle": 1.588235294117647,
+    "gem_positief": 2.7,
+    "max_residuen": 7
+   },
+   {
+    "product": "courgettes",
+    "monsters": 28,
+    "zonder_residu": 0.42857142857142855,
+    "gem_alle": 1.2142857142857142,
+    "gem_positief": 2.125,
+    "max_residuen": 5
+   },
+   {
+    "product": "aardappelen",
+    "monsters": 42,
+    "zonder_residu": 0.3333333333333333,
+    "gem_alle": 1.1904761904761905,
+    "gem_positief": 1.7857142857142858,
+    "max_residuen": 4
+   },
+   {
+    "product": "aubergines",
+    "monsters": 11,
+    "zonder_residu": 0.36363636363636365,
+    "gem_alle": 1.1818181818181819,
+    "gem_positief": 1.8571428571428572,
+    "max_residuen": 4
+   },
+   {
+    "product": "witlof",
+    "monsters": 41,
+    "zonder_residu": 0.17073170731707318,
+    "gem_alle": 1.0975609756097562,
+    "gem_positief": 1.3235294117647058,
+    "max_residuen": 4
+   },
+   {
+    "product": "komkommers",
+    "monsters": 28,
+    "zonder_residu": 0.42857142857142855,
+    "gem_alle": 1.0357142857142858,
+    "gem_positief": 1.8125,
+    "max_residuen": 5
+   },
+   {
+    "product": "zoete aardappel",
+    "monsters": 21,
+    "zonder_residu": 0.6666666666666666,
+    "gem_alle": 0.3333333333333333,
+    "gem_positief": 1.0,
+    "max_residuen": 1
+   },
+   {
+    "product": "paddenstoelen",
+    "monsters": 15,
+    "zonder_residu": 0.8666666666666667,
+    "gem_alle": 0.13333333333333333,
+    "gem_positief": 1.0,
+    "max_residuen": 1
+   },
+   {
+    "product": "asperges",
+    "monsters": 11,
+    "zonder_residu": 1.0,
+    "gem_alle": 0.0,
+    "gem_positief": null,
+    "max_residuen": 0
+   }
+  ]
+ }
+}

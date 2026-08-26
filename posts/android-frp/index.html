@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="stylesheet" type="text/css" href="https://stefsmeets.nl/style.css">
+  <link rel="stylesheet" type="text/css" href="https://stefsmeets.nl/custom.css">
+
+  <link rel="icon" href="https://stefsmeets.nl/favicon.ico">
+  <link rel="apple-touch-icon" href="https://stefsmeets.nl/apple-touch-icon.png">
+
+  
+
+
+
+  
+  
+  
+    
+  
+  
+
+  <title>Factory-resetting an Android tablet the hard way | Stef Smeets</title>
+  <meta name="description" content="Research Software Engineer writing open-source scientific software, mostly Python.">
+  <meta name="author" content="Stef Smeets">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Factory-resetting an Android tablet the hard way | Stef Smeets">
+  <meta property="og:description" content="Research Software Engineer writing open-source scientific software, mostly Python.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="alternate" type="application/atom+xml" title="Stef Smeets" href="https://stefsmeets.nl/atom.xml">
+</head>
+
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  
+  
+  <header class="topbar">
+    <nav class="topbar__inner" aria-label="Main">
+      <a href="https://stefsmeets.nl">~</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/posts/" aria-current="page">posts</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/articles/">articles</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/presentations/">presentations</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/code/">code</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/about/">about</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    
+<h1 class="title">
+  Factory-resetting an Android tablet the hard way
+</h1>
+<p class="subtitle"><strong>2026-12-12</strong></p>
+<div class="prose">
+  <h2 id="clearing-frp-on-a-galaxy-tab-a-10-5-from-linux">Clearing FRP on a Galaxy Tab A 10.5 from Linux</h2>
+<p>I recently received an old unused Samsung Galaxy Tab A 10.5 (SM-T590, Wifi) from 2018.
+We didn't know the password, so we could not reset it. My first (naive) thought was to do a factory reset by booting into recovery.</p>
+<p>Wiping was succesful, but I did not know Android has a "Factory Reset Protection" (FRP). FRP is a Google feature thas has existed since Android 5.1 in 2015. This meant that after rebooting I was stuck at Google's "Verify your account" screen. The documented solution for a Samsung devices is to <a rel="external" href="https://www.samsung.com/uk/support/mobile-devices/how-do-i-perform-factory-reset-on-my-mobile-device/">go to a Samsung service centre with proof of purchase</a>.</p>
+<p>This all sounds reasonable for theft protection, but is also highly impractical. Nobody I know keeps their receipts around that long. The device is nearly a decade old, no longer sold, and unsupported. That means that once you are locked out, you are at the mercy of Samsung and Google to get access to a device that has been collecting dust for ages. This effectively bricks the device, and makes it impossible for an ordinary user to re-use or recycle old tech. It just goes into a drawer and stays there.</p>
+<p>Going to a service center is more work than it should be. It feels I should be able to do on my own terms, as I was trying to understand what was going on while getting this device back to a usable state. This post describes the steps I took to clear the FRP flag and actually factory-reset the device.</p>
+<h2 id="clearing-frp">Clearing FRP</h2>
+<p>I looked at a couple of solutions on YouTube and GitHub, but they seemed to rely on bugs in older versions of Android.
+Eventually, I found this thread on XDA that claimed a way to disable FRP by using <a rel="external" href="https://xdaforums.com/t/sm-t590-frp-bypass-help.4020623/post-83338433">an engineering build</a> of Android:</p>
+<ol>
+<li>Enabling OEM unlock</li>
+<li>Factory reset</li>
+<li>Reflash stock Samsung image</li>
+</ol>
+<p>So I set out to download the engineering firmware from <a rel="external" href="https://samfw.com/combination/SM-T590">SamFW</a>. I used: T590XXU3ASH1 (a combination, i.e. engineering build).</p>
+<p>Download and unzip:</p>
+<pre class="giallo" style="color: #CCCAC2; background-color: #1F2430;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #73D0FF;">unzip</span><span style="color: #D5FF80;"> SAMFW.COM_COMBINATION_SM-T590_T590XXU3ASH1.zip</span></span>
+<span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;"># COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar.md5</span></span></code></pre>
+<p>I used <a rel="external" href="https://github.com/Samsung-Loki/Thor">Thor</a> to flash the firmware archive. First I had to put the tablet in download mode by booting to recovery. Hold <em>Power + Volume down</em> to force reboot, and then <em>Power + Volume up</em> during Samsung Logo to enter recovery. From the recovery menu choose: Reboot to bootloader.</p>
+<p>The bootloader confirmed the problem: <code>FRP LOCK: ON</code>.</p>
+<p>Note that the bootloader also showed the <code>RP SWREV</code>:</p>
+<pre class="giallo" style="color: #CCCAC2; background-color: #1F2430;" ><code data-lang="shellsession"><span class="giallo-l"><span>RP SWREV: S1, T1, R1, A3, P3</span></span>
+<span class="giallo-l"><span>RP SWREV: K 3, S 3</span></span></code></pre>
+<p>The T590XXU3CVG5 firmare has binary bit 3 (<em>U3</em> in the version id), matching my device. On the T590 the bit is the largest value in the two RP SWREV: lines ( ==3 ). The bootloader will refuse firmware with a lower bit.</p>
+<p>I started Thor using sudo, then I used these commands:</p>
+<pre class="giallo" style="color: #CCCAC2; background-color: #1F2430;" ><code data-lang="shellsession"><span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> connect</span></span>
+<span class="giallo-l"><span style="color: #CCCAC2B3;">#</span><span> -</span><span style="color: #F29E74;">&gt;</span><span style="color: #FFA659;"> select</span><span> device, somehow it identified as a Samsung Galaxy SII</span></span>
+<span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> begin odin</span></span>
+<span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> flashTar /path/to/firmware/</span></span>
+<span class="giallo-l"><span style="color: #CCCAC2B3;">#</span><span> contains the tar.md5 file above</span></span>
+<span class="giallo-l"><span style="color: #CCCAC2B3;">#</span><span style="color: #FFA659;"> select</span><span> everything (</span><span style="color: #73D0FF;">all</span><span style="color: #DFBFFF;"> 24</span><span style="color: #D5FF80;"> partitions</span><span>)</span></span>
+<span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> reboot normal</span></span></code></pre><details>
+<summary>Full log</summary>
+<p>
+<pre>
+$ sudo ./Thor-Linux
+Welcome to Thor Shell v1.1.0!
+Successfully loaded "usb.ids" from cache.
+Type "help" for list of commands.
+To start off, type "connect" to initiate a connection.
+~~~~~~~~ Platform specific notes ~~~~~~~~
+You have to run Thor as root or edit udev rules as follows:
+1) create and open /etc/udev/rules.d/51-android.rules in an editor
+2) enter SUBSYSTEM=="usb", ATTR{idVendor}=="04e8", MODE="0666", GROUP="YourUserGroupHere"
+Additionally, you may have to disable the cdc_acm kernel module:
+1) To temporarily unload, run "sudo modprobe -r cdc_acm"
+2) To disable it, run "echo 'blacklist cdc_acm' | sudo tee -a /etc/modprobe.d/cdc_acm-blacklist.conf"
+shell> connect
+Successfully connected to the device!
+Now run "begin" with the protocol you need.
+shell> begin odin
+Successfully began an Odin session!
+shell> flashTar /path/to/firmware/
+You chose to flash 24 partitions in total:
+aboot.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition ABOOT
+sbl1.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition SBL1
+rpm.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition RPM
+tz.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition TZ
+devcfg.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition DEVCFG
+cmnlib.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition CMNLIB
+keymaster.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition KEYMASTER
+apdp.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition APDP
+msadp.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition MSADP
+NON-HLOS.bin from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition APNHLOS
+lksecapp.mbn from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition LKSECAPP
+sec.dat from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition SEC
+boot.img from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition BOOT
+recovery.img from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition RECOVERY
+vendor.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition VENDOR
+system.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition SYSTEM
+persist.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition PERSIST
+userdata.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition USERDATA
+modem.bin from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition MODEM
+adspso.bin from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition DSP
+cache.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition CACHE
+odm.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition ODM
+omr.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition OMR
+hidden.img.ext4 from
+COMBINATION_OXM_FA81_T590XXU3ASH1_OXM3ASH1_CL14060791_QB25257390_REV00_user_mid_noship_MULTI_CERT.tar
+.md5 on partition HIDDEN
+Are you absolutely sure you want to flash those? [y/n] (n): y
+<pre class="giallo" style="color: #CCCAC2; background-color: #1F2430;" ><code data-lang="plain"><span class="giallo-l"><span>Flashing sequence 1 / 1 onto ABOOT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  1.8 MiB   00:00:00</span></span>
+<span class="giallo-l"><span> Flashing sequence 1 / 1 onto SBL1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  365.4 KiB 00:00:00</span></span>
+<span class="giallo-l"><span>  Flashing sequence 1 / 1 onto RPM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  172.0 KiB 00:00:00</span></span>
+<span class="giallo-l"><span>   Flashing sequence 1 / 1 onto TZ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  1.5 MiB   00:00:00</span></span></code></pre>
+<p>Flashing sequence 1 / 1 onto DEVCFG ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  37.6 KiB  00:00:00
+Flashing sequence 1 / 1 onto CMNLIB ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  201.2 KiB 00:00:00
+Flashing sequence 1 / 1 onto KEYMASTER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  221.2 KiB 00:00:00
+Flashing sequence 1 / 1 onto APDP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  13.4 KiB  00:00:00
+Flashing sequence 1 / 1 onto MSADP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  13.4 KiB  00:00:00
+Flashing sequence 1 / 1 onto APNHLOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  29.7 MiB  00:00:00
+Flashing sequence 1 / 1 onto LKSECAPP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  240.9 KiB 00:00:00
+Flashing sequence 1 / 1 onto SEC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  948 bytes 00:00:00
+Flashing sequence 1 / 1 onto BOOT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  14.6 MiB  00:00:00
+Flashing sequence 1 / 1 onto RECOVERY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  18.3 MiB  00:00:00
+Flashing sequence 8 / 8 onto VENDOR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  230.6 MiB 00:00:00
+Flashing sequence 39 / 39 onto SYSTEM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  1.1 GiB   00:00:00
+Flashing sequence 1 / 1 onto PERSIST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  4.6 MiB   00:00:00
+Flashing sequence 6 / 6 onto USERDATA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  178.9 MiB 00:00:00
+Flashing sequence 3 / 3 onto MODEM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  84.0 MiB  00:00:00
+Flashing sequence 1 / 1 onto DSP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  16.0 MiB  00:00:00
+Flashing sequence 1 / 1 onto CACHE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  7.9 MiB   00:00:00
+Flashing sequence 1 / 1 onto ODM ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  24.6 MiB  00:00:00
+Flashing sequence 1 / 1 onto OMR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  4.3 MiB   00:00:00
+Flashing sequence 1 / 1 onto HIDDEN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  4.1 MiB   00:00:00
+shell&gt; reboot normal
+shell&gt;
+</pre></p>
+</p>
+</details>
+<p>This rebooted into the engineering build with an absolutely lovely animated gears screen.</p>
+<p>On the device:</p>
+<ul>
+<li>Enable developer mode: Settings -&gt; About tablet -&gt; tap Build number seven times</li>
+<li>Enable OEM unlock: Developer options -&gt; OEM unlock -&gt; ON.</li>
+<li>Settings -&gt; Factory data reset (this clears the FRP)</li>
+</ul>
+<h2 id="flashing-stock-firmware">Flashing stock firmware</h2>
+<p>The last step was to flash the stock Samsung firmware, so I downloaded the latest version for my region (Android 10) <a rel="external" href="https://samfw.com/firmware/SM-T590/">from SamFW</a>.</p>
+<pre class="giallo" style="color: #CCCAC2; background-color: #1F2430;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #73D0FF;">unzip</span><span style="color: #D5FF80;"> SAMFW.COM_SM-T590_PHN_T590XXU3CVG5_fac.zip</span></span>
+<span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;"># AP_T590XXU3CVG5_CL21708663_QB54357049_REV00_user_low_ship_MULTI_CERT_meta_OS10.tar.md5</span></span></code></pre>
+<p>I encountered a <a rel="external" href="https://github.com/Samsung-Loki/Thor/issues/8#issuecomment-1678188933">known issue when flashing with Thor</a>, where the <code>flashTar</code> command does not know how to deal with <code>.lz4</code> files..</p>
+<p>So I had to convert the <code>.tar.md5</code> files using this script that I generated with an LLM:</p>
+<pre class="giallo" style="color: #CCCAC2; background-color: #1F2430;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;"># install lz4</span></span>
+<span class="giallo-l"><span style="color: #73D0FF;">sudo</span><span style="color: #D5FF80;"> apt install lz4</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #73D0FF;">mkdir</span><span style="color: #95E6CB;"> -p</span><span style="color: #D5FF80;"> flashonly repack</span></span>
+<span class="giallo-l"><span style="color: #F28779;">cd</span><span style="color: #D5FF80;"> repack</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;"># 1. unpack AP, BL and the wiping CSC. Skip HOME_CSC: it targets the</span></span>
+<span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;">#    same partitions without wiping.</span></span>
+<span class="giallo-l"><span style="color: #73D0FF;">tar</span><span style="color: #95E6CB;"> -xf</span><span style="color: #D5FF80;"> ../AP_T590XXU3CVG5_</span><span style="color: #5CCFE6;font-style: italic;">*</span><span style="color: #D5FF80;">_MULTI_CERT_meta_OS10.tar.md5</span></span>
+<span class="giallo-l"><span style="color: #73D0FF;">tar</span><span style="color: #95E6CB;"> -xf</span><span style="color: #D5FF80;"> ../BL_T590XXU3CVG5_</span><span style="color: #5CCFE6;font-style: italic;">*</span><span style="color: #D5FF80;">_MULTI_CERT.tar.md5</span></span>
+<span class="giallo-l"><span style="color: #73D0FF;">tar</span><span style="color: #95E6CB;"> -xf</span><span style="color: #D5FF80;"> ../CSC_OMC_OXM_T590OXM3CUF1_</span><span style="color: #5CCFE6;font-style: italic;">*</span><span style="color: #D5FF80;">_MULTI_CERT.tar.md5</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;"># 3. decompress every .lz4 in place</span></span>
+<span class="giallo-l"><span style="color: #FFA659;">for</span><span> f</span><span style="color: #FFA659;"> in</span><span style="color: #D5FF80;"> *.lz4</span><span style="color: #CCCAC2B3;">;</span><span style="color: #FFA659;"> do</span><span style="color: #73D0FF;"> lz4</span><span style="color: #95E6CB;"> -d</span><span style="color: #D5FF80;"> &quot;</span><span>$f</span><span style="color: #D5FF80;">&quot; &quot;$</span><span>{f</span><span style="color: #F29E74;">%</span><span style="color: #D5FF80;">.</span><span>lz4}</span><span style="color: #D5FF80;">&quot;</span><span style="color: #CCCAC2B3;"> &amp;&amp;</span><span style="color: #73D0FF;"> rm</span><span style="color: #D5FF80;"> &quot;</span><span>$f</span><span style="color: #D5FF80;">&quot;</span><span style="color: #CCCAC2B3;">;</span><span style="color: #FFA659;"> done</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;"># 4. repack one single tar</span></span>
+<span class="giallo-l"><span style="color: #73D0FF;">tar</span><span style="color: #95E6CB;"> -cf</span><span style="color: #D5FF80;"> ../flashonly/T590_STOCK.tar</span><span style="color: #5CCFE6;font-style: italic;"> *</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6E7C8F;font-style: italic;"># verify before flashing</span></span>
+<span class="giallo-l"><span style="color: #73D0FF;">tar</span><span style="color: #95E6CB;"> -tf</span><span style="color: #D5FF80;"> ../flashonly/T590_STOCK.tar</span><span style="color: #F29E74;"> |</span><span style="color: #73D0FF;"> sort</span></span></code></pre>
+<p>It's important that <code>T590_STOCK.tar</code> does not share the directory with the <code>.tar.md5</code> files. The <code>flashTar</code> command takes a directory, from which it picks up one or the other. Hence the <code>flashonly</code> directory.
+On the tablet, I rebooted into the Bootloader. This now showed <code>FRP LOCK: OFF</code> =)</p>
+<p>On my PC I started Thor again and repeated the flash loop</p>
+<pre class="giallo" style="color: #CCCAC2; background-color: #1F2430;" ><code data-lang="shellsession"><span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> connect</span></span>
+<span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> begin odin</span></span>
+<span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> flashTar path/to/flashonly</span></span>
+<span class="giallo-l"><span style="color: #CCCAC2B3;">#</span><span style="color: #FFA659;"> select</span><span> everything</span></span>
+<span class="giallo-l"><span>shell</span><span style="color: #CCCAC2B3;">&gt;</span><span> reboot normal</span></span></code></pre><h2 id="was-it-worth-it">Was it worth it?</h2>
+<p>Now I had a tablet with a clean version of Android installed. No FRP lock!</p>
+<p>The OEM unlock had persisted, so it was time to install LineageOS. This was fairly straightforward using <a rel="external" href="https://xdaforums.com/t/rom-unofficial-17-lineageos-24-0-64-bit-for-galaxy-tab-a-10-5-2018-wifi-sm-t590.4427597/">this LineageOS 24 build on XDA</a>.</p>
+<p>It was a bit more work than expected, but the tablet is now running LineageOS 24.0 (Android 17). I would say that's pretty good for hardware that has not been updated past Android 10. The community is still supporting this device, seven years past the official support from Samsung ended. With LineageOS 24.0, it's still perfectly usable. I would say that's pretty good for an eight-year-old device.</p>
+<p>The key take-away from this postis that if you're getting rid of a device, remove the Google account from it before you wipe it.</p>
+
+</div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© 2026 Stef Smeets</span>
+      <span class="dot" aria-hidden="true">/</span>
+      <a href="https://stefsmeets.nl/atom.xml">atom</a>
+      <span class="dot" aria-hidden="true">/</span>
+      <span>powered by <a href="https://getzola.org" rel="noopener">Zola</a></span>
+    </div>
+  </footer>
+
+</body>
+
+</html>

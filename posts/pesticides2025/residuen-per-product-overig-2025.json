@@ -1,0 +1,222 @@
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "domainColor": "#6f6f6f",
+   "grid": false,
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "tickColor": "transparent",
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "background": "#000000",
+  "legend": {
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "title": {
+   "anchor": "start",
+   "color": "#e6e6e6",
+   "fontSize": 18,
+   "offset": 10
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "color": "#4ade80",
+    "cornerRadiusEnd": 4
+   },
+   "encoding": {
+    "tooltip": [
+     {
+      "field": "product",
+      "title": "product",
+      "type": "nominal"
+     },
+     {
+      "field": "monsters",
+      "title": "monsters",
+      "type": "quantitative"
+     },
+     {
+      "field": "zonder_residu",
+      "format": ".0%",
+      "title": "% zonder residu",
+      "type": "quantitative"
+     },
+     {
+      "field": "gem_alle",
+      "format": ".1f",
+      "title": "gem. alle monsters",
+      "type": "quantitative"
+     },
+     {
+      "field": "gem_positief",
+      "format": ".1f",
+      "title": "gem. positieve monsters",
+      "type": "quantitative"
+     },
+     {
+      "field": "max_residuen",
+      "title": "max residuen",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": null,
+     "field": "gem_alle",
+     "scale": {
+      "domainMax": 2.36
+     },
+     "title": null,
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "product",
+     "sort": "-x",
+     "title": null,
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "format(datum.gem_alle, '.1f')",
+     "as": "label"
+    }
+   ]
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "color": "#e6e6e6",
+    "dx": 5,
+    "fontSize": 15
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "axis": null,
+     "field": "gem_alle",
+     "title": null,
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "product",
+     "sort": "-x",
+     "title": null,
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "format(datum.gem_alle, '.1f')",
+     "as": "label"
+    }
+   ]
+  }
+ ],
+ "data": {
+  "name": "data-0363d78a844a740f0b6cb4ea3ee04104"
+ },
+ "height": 240,
+ "title": "Gemiddeld aantal aangetoonde residuen per monster (overig)",
+ "width": 620,
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-0363d78a844a740f0b6cb4ea3ee04104": [
+   {
+    "product": "zuivel",
+    "monsters": 22,
+    "zonder_residu": 0.0,
+    "gem_alle": 2.0,
+    "gem_positief": 2.0,
+    "max_residuen": 3
+   },
+   {
+    "product": "dranken",
+    "monsters": 44,
+    "zonder_residu": 0.38636363636363635,
+    "gem_alle": 1.9772727272727273,
+    "gem_positief": 3.2222222222222223,
+    "max_residuen": 12
+   },
+   {
+    "product": "granen",
+    "monsters": 82,
+    "zonder_residu": 0.3170731707317073,
+    "gem_alle": 1.8658536585365855,
+    "gem_positief": 2.732142857142857,
+    "max_residuen": 8
+   },
+   {
+    "product": "specerijen en kruiden",
+    "monsters": 43,
+    "zonder_residu": 0.6511627906976745,
+    "gem_alle": 1.7906976744186047,
+    "gem_positief": 5.133333333333334,
+    "max_residuen": 39
+   },
+   {
+    "product": "cacao",
+    "monsters": 40,
+    "zonder_residu": 0.475,
+    "gem_alle": 0.925,
+    "gem_positief": 1.7619047619047619,
+    "max_residuen": 5
+   },
+   {
+    "product": "peulvruchten",
+    "monsters": 31,
+    "zonder_residu": 0.6451612903225806,
+    "gem_alle": 0.7419354838709677,
+    "gem_positief": 2.090909090909091,
+    "max_residuen": 4
+   },
+   {
+    "product": "olien",
+    "monsters": 20,
+    "zonder_residu": 0.8,
+    "gem_alle": 0.45,
+    "gem_positief": 2.25,
+    "max_residuen": 3
+   },
+   {
+    "product": "vlees, vis en vet",
+    "monsters": 36,
+    "zonder_residu": 0.5833333333333334,
+    "gem_alle": 0.4166666666666667,
+    "gem_positief": 1.0,
+    "max_residuen": 1
+   },
+   {
+    "product": "noten en zaden",
+    "monsters": 92,
+    "zonder_residu": 0.8695652173913043,
+    "gem_alle": 0.21739130434782608,
+    "gem_positief": 1.6666666666666667,
+    "max_residuen": 5
+   },
+   {
+    "product": "babyvoeding",
+    "monsters": 115,
+    "zonder_residu": 0.991304347826087,
+    "gem_alle": 0.008695652173913044,
+    "gem_positief": 1.0,
+    "max_residuen": 1
+   }
+  ]
+ }
+}

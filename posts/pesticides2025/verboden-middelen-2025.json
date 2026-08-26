@@ -1,0 +1,424 @@
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "domainColor": "#6f6f6f",
+   "grid": false,
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "tickColor": "transparent",
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "background": "#000000",
+  "legend": {
+   "labelColor": "#c2c2c2",
+   "labelFontSize": 15,
+   "titleColor": "#e6e6e6",
+   "titleFontSize": 15
+  },
+  "title": {
+   "anchor": "start",
+   "color": "#e6e6e6",
+   "fontSize": 18,
+   "offset": 10
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "name": "data-9dc9ec642ca9988e758190a19b4af8f3"
+   },
+   "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 4
+   },
+   "encoding": {
+    "color": {
+     "field": "origin",
+     "scale": {
+      "domain": [
+       "import",
+       "nederland"
+      ],
+      "range": [
+       "#4ade80",
+       "#ff8000"
+      ]
+     },
+     "sort": [
+      "import",
+      "nederland"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "tooltip": [
+     {
+      "field": "substance",
+      "title": "middel",
+      "type": "nominal"
+     },
+     {
+      "field": "origin",
+      "title": "herkomst",
+      "type": "nominal"
+     },
+     {
+      "field": "count",
+      "title": "monsters met residu",
+      "type": "quantitative"
+     },
+     {
+      "field": "monsters",
+      "title": "monsters totaal",
+      "type": "quantitative"
+     },
+     {
+      "field": "max_pct",
+      "format": ".0%",
+      "title": "max % van MRL",
+      "type": "quantitative"
+     },
+     {
+      "field": "status",
+      "title": "status",
+      "type": "nominal"
+     }
+    ],
+    "x": {
+     "axis": null,
+     "field": "count",
+     "scale": {
+      "domainMax": 192.34
+     },
+     "title": null,
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "substance",
+     "sort": "-x",
+     "title": null,
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "data": {
+    "name": "data-abeff3107c94a153a07c6eac9441f6b8"
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "color": "#e6e6e6",
+    "dx": 5,
+    "fontSize": 15
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "axis": null,
+     "field": "monsters",
+     "scale": {
+      "domainMax": 192.34
+     },
+     "title": null,
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "substance",
+     "sort": "-x",
+     "title": null,
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "datum.monsters",
+     "as": "label"
+    }
+   ]
+  }
+ ],
+ "height": 260,
+ "title": "Monsters met een in de EU verboden of sterk beperkt middel",
+ "width": 620,
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-9dc9ec642ca9988e758190a19b4af8f3": [
+   {
+    "substance": "omethoaat",
+    "monsters": 1,
+    "max_pct": 13.0,
+    "status": "Nooit goedgekeurd in de EU; metaboliet van dimethoaat. MRL = som dimethoaat + omethoaat.",
+    "origin": "import",
+    "count": 1
+   },
+   {
+    "substance": "dimethoaat",
+    "monsters": 3,
+    "max_pct": 19.0,
+    "status": "Niet verlengd (Reg. 2019/1090); lidstaten moesten auteurisaties intrekken per 17-01-2020.",
+    "origin": "import",
+    "count": 3
+   },
+   {
+    "substance": "thiacloprid",
+    "monsters": 6,
+    "max_pct": 5.2,
+    "status": "Niet goedgekeurd (Reg. 2020/23); NL- en EU-datum vallen samen.",
+    "origin": "import",
+    "count": 6
+   },
+   {
+    "substance": "prochloraz (som)",
+    "monsters": 7,
+    "max_pct": 20.0,
+    "status": "Niet verlengd; MRL's geschrapt (Reg. 2024/352). Som = prochloraz + 2,4,6-TCP-metabolieten.",
+    "origin": "import",
+    "count": 7
+   },
+   {
+    "substance": "chloorpyrifos-ethyl",
+    "monsters": 18,
+    "max_pct": 160.0,
+    "status": "Niet goedgekeurd (Reg. 2020/18); EU-goedkeuring liep af 31-01-2020.",
+    "origin": "import",
+    "count": 18
+   },
+   {
+    "substance": "thiamethoxam",
+    "monsters": 24,
+    "max_pct": 4.199999999999999,
+    "status": "Sinds 2018 alleen permanent glas (2018/785); goedkeuring verviel 30-04-2019. Niet 'alleen buitengebruik verboden'.",
+    "origin": "import",
+    "count": 24
+   },
+   {
+    "substance": "clothianidin",
+    "monsters": 24,
+    "max_pct": 5.5,
+    "status": "Sinds 2018 alleen permanent glas (2018/784); goedkeuring verviel 31-01-2019 (aanvraag ingetrokken). Dus niet 'alleen buitengebruik verboden'.",
+    "origin": "import",
+    "count": 24
+   },
+   {
+    "substance": "chloraat",
+    "monsters": 25,
+    "max_pct": 1.14,
+    "status": "Geen bestrijdingsmiddel: niet opgenomen (Besluit 2008/865). Geen EU-MRL, dus default 0,01 mg/kg.",
+    "origin": "import",
+    "count": 16
+   },
+   {
+    "substance": "carbendazim",
+    "monsters": 31,
+    "max_pct": 35.0,
+    "status": "Goedkeuring verviel 30-11-2014, geen renewal-aanvraag; MRL's in 2026 herzien.",
+    "origin": "import",
+    "count": 31
+   },
+   {
+    "substance": "imidacloprid",
+    "monsters": 43,
+    "max_pct": 52.0,
+    "status": "Sinds 2018 alleen permanent glas (2018/783); goedkeuring verviel 01-12-2020. Niet 'alleen buitengebruik verboden'.",
+    "origin": "import",
+    "count": 43
+   },
+   {
+    "substance": "bromide",
+    "monsters": 163,
+    "max_pct": 1.8399999999999999,
+    "status": "Methylbromide: kritisch gebruik in de EU be\u00ebindigd 18-03-2011 (QPS al 18-03-2010); nooit PPP-goedkeuring. Residu is bromide-ion, kent ook andere bronnen.",
+    "origin": "import",
+    "count": 95
+   },
+   {
+    "substance": "omethoaat",
+    "monsters": 1,
+    "max_pct": 13.0,
+    "status": "Nooit goedgekeurd in de EU; metaboliet van dimethoaat. MRL = som dimethoaat + omethoaat.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "dimethoaat",
+    "monsters": 3,
+    "max_pct": 19.0,
+    "status": "Niet verlengd (Reg. 2019/1090); lidstaten moesten auteurisaties intrekken per 17-01-2020.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "thiacloprid",
+    "monsters": 6,
+    "max_pct": 5.2,
+    "status": "Niet goedgekeurd (Reg. 2020/23); NL- en EU-datum vallen samen.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "prochloraz (som)",
+    "monsters": 7,
+    "max_pct": 20.0,
+    "status": "Niet verlengd; MRL's geschrapt (Reg. 2024/352). Som = prochloraz + 2,4,6-TCP-metabolieten.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "chloorpyrifos-ethyl",
+    "monsters": 18,
+    "max_pct": 160.0,
+    "status": "Niet goedgekeurd (Reg. 2020/18); EU-goedkeuring liep af 31-01-2020.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "thiamethoxam",
+    "monsters": 24,
+    "max_pct": 4.199999999999999,
+    "status": "Sinds 2018 alleen permanent glas (2018/785); goedkeuring verviel 30-04-2019. Niet 'alleen buitengebruik verboden'.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "clothianidin",
+    "monsters": 24,
+    "max_pct": 5.5,
+    "status": "Sinds 2018 alleen permanent glas (2018/784); goedkeuring verviel 31-01-2019 (aanvraag ingetrokken). Dus niet 'alleen buitengebruik verboden'.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "chloraat",
+    "monsters": 25,
+    "max_pct": 1.14,
+    "status": "Geen bestrijdingsmiddel: niet opgenomen (Besluit 2008/865). Geen EU-MRL, dus default 0,01 mg/kg.",
+    "origin": "nederland",
+    "count": 9
+   },
+   {
+    "substance": "carbendazim",
+    "monsters": 31,
+    "max_pct": 35.0,
+    "status": "Goedkeuring verviel 30-11-2014, geen renewal-aanvraag; MRL's in 2026 herzien.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "imidacloprid",
+    "monsters": 43,
+    "max_pct": 52.0,
+    "status": "Sinds 2018 alleen permanent glas (2018/783); goedkeuring verviel 01-12-2020. Niet 'alleen buitengebruik verboden'.",
+    "origin": "nederland",
+    "count": 0
+   },
+   {
+    "substance": "bromide",
+    "monsters": 163,
+    "max_pct": 1.8399999999999999,
+    "status": "Methylbromide: kritisch gebruik in de EU be\u00ebindigd 18-03-2011 (QPS al 18-03-2010); nooit PPP-goedkeuring. Residu is bromide-ion, kent ook andere bronnen.",
+    "origin": "nederland",
+    "count": 68
+   }
+  ],
+  "data-abeff3107c94a153a07c6eac9441f6b8": [
+   {
+    "substance": "omethoaat",
+    "monsters": 1,
+    "max_pct": 13.0,
+    "nederland": 0,
+    "import": 1,
+    "status": "Nooit goedgekeurd in de EU; metaboliet van dimethoaat. MRL = som dimethoaat + omethoaat."
+   },
+   {
+    "substance": "dimethoaat",
+    "monsters": 3,
+    "max_pct": 19.0,
+    "nederland": 0,
+    "import": 3,
+    "status": "Niet verlengd (Reg. 2019/1090); lidstaten moesten auteurisaties intrekken per 17-01-2020."
+   },
+   {
+    "substance": "thiacloprid",
+    "monsters": 6,
+    "max_pct": 5.2,
+    "nederland": 0,
+    "import": 6,
+    "status": "Niet goedgekeurd (Reg. 2020/23); NL- en EU-datum vallen samen."
+   },
+   {
+    "substance": "prochloraz (som)",
+    "monsters": 7,
+    "max_pct": 20.0,
+    "nederland": 0,
+    "import": 7,
+    "status": "Niet verlengd; MRL's geschrapt (Reg. 2024/352). Som = prochloraz + 2,4,6-TCP-metabolieten."
+   },
+   {
+    "substance": "chloorpyrifos-ethyl",
+    "monsters": 18,
+    "max_pct": 160.0,
+    "nederland": 0,
+    "import": 18,
+    "status": "Niet goedgekeurd (Reg. 2020/18); EU-goedkeuring liep af 31-01-2020."
+   },
+   {
+    "substance": "thiamethoxam",
+    "monsters": 24,
+    "max_pct": 4.199999999999999,
+    "nederland": 0,
+    "import": 24,
+    "status": "Sinds 2018 alleen permanent glas (2018/785); goedkeuring verviel 30-04-2019. Niet 'alleen buitengebruik verboden'."
+   },
+   {
+    "substance": "clothianidin",
+    "monsters": 24,
+    "max_pct": 5.5,
+    "nederland": 0,
+    "import": 24,
+    "status": "Sinds 2018 alleen permanent glas (2018/784); goedkeuring verviel 31-01-2019 (aanvraag ingetrokken). Dus niet 'alleen buitengebruik verboden'."
+   },
+   {
+    "substance": "chloraat",
+    "monsters": 25,
+    "max_pct": 1.14,
+    "nederland": 9,
+    "import": 16,
+    "status": "Geen bestrijdingsmiddel: niet opgenomen (Besluit 2008/865). Geen EU-MRL, dus default 0,01 mg/kg."
+   },
+   {
+    "substance": "carbendazim",
+    "monsters": 31,
+    "max_pct": 35.0,
+    "nederland": 0,
+    "import": 31,
+    "status": "Goedkeuring verviel 30-11-2014, geen renewal-aanvraag; MRL's in 2026 herzien."
+   },
+   {
+    "substance": "imidacloprid",
+    "monsters": 43,
+    "max_pct": 52.0,
+    "nederland": 0,
+    "import": 43,
+    "status": "Sinds 2018 alleen permanent glas (2018/783); goedkeuring verviel 01-12-2020. Niet 'alleen buitengebruik verboden'."
+   },
+   {
+    "substance": "bromide",
+    "monsters": 163,
+    "max_pct": 1.8399999999999999,
+    "nederland": 68,
+    "import": 95,
+    "status": "Methylbromide: kritisch gebruik in de EU be\u00ebindigd 18-03-2011 (QPS al 18-03-2010); nooit PPP-goedkeuring. Residu is bromide-ion, kent ook andere bronnen."
+   }
+  ]
+ }
+}
